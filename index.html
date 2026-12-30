@@ -39,7 +39,7 @@ nav .btn{white-space:nowrap;min-height:44px;padding:8px 18px;font-size:16px}
 .open{position:relative;isolation:isolate;overflow:clip;margin-top:-64px;height:100svh;min-height:620px;max-height:1100px;display:flex;align-items:flex-end;padding:96px max(16px,calc((100vw - 1200px)/2),4vw) clamp(40px,8vh,88px)}
 .open .art{position:absolute;inset:-2.5%;z-index:-3;translate:calc(var(--mx,0)*-14px) calc(var(--my,0)*-8px)}
 .open .art img{width:100%;height:100%;object-fit:cover;object-position:72% 50%;display:block;animation:drift 26s ease-in-out infinite alternate}
-.open video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:72% 50%;opacity:0;transition:opacity 1s}.open video.on{opacity:1}
+.open video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:72% 50%;opacity:0;transition:opacity .4s}.open video.on{opacity:1}
 @keyframes drift{from{transform:scale(1)}to{transform:scale(1.07) translate(-1%,1%)}}
 .open::after{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(0deg,var(--bg) 0,transparent 26%),linear-gradient(90deg,rgba(9,10,38,.72) 0,rgba(9,10,38,.35) 34%,transparent 56%)}
 .open canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
@@ -351,12 +351,15 @@ const oc=()=>{if(location.hash==='#compare')$('compare').open=true};addEventList
 /* petals and embers in three depths, and the picture follows the pointer */
 const cv=$('air'),g=cv.getContext('2d');let W=0,H=0,D=1,run=false,last=0,t=0,mx=0,my=0,tx=0,tw=0;
 let sd=7;const R=()=>(sd=(sd*16807)%2147483647)/2147483647,N=[...Array(54)].map((_,i)=>({x:R(),y:R(),z:i<6?2.6+R()*1.4:.4+R()*.9,p:R()*9,v:.6+R(),e:R()>.5}));
-const size=()=>{D=Math.min(devicePixelRatio||1,1.5);W=open.clientWidth;H=open.clientHeight;cv.width=W*D;cv.height=H*D;draw()};
+const size=()=>{D=Math.min(devicePixelRatio||1,1.5);W=open.clientWidth;H=open.clientHeight;cv.width=W*D;cv.height=H*D;draw();lay()};
 const draw=()=>{g.setTransform(D,0,0,D,0,0);g.clearRect(0,0,W,H);for(const p of N){const x=((((p.x-t*.022*p.v*p.z)%1)+1)%1)*(W+120)-60-mx*34*p.z,y=((((p.y+(p.e?-1:1)*t*.024*p.v*Math.sqrt(p.z))%1)+1)%1)*(H+80)-40+Math.sin(t*1.2+p.p)*12*p.z;const s=5.5*p.z;g.save();g.translate(x,y);if(p.e&&p.z<2){g.globalAlpha=.45+.5*Math.sin(t*3.6+p.p);g.fillStyle='#ffb347';g.beginPath();g.arc(0,0,s*.36,0,7);g.fill()}else{g.globalAlpha=p.z>2?.75:.9;g.rotate(t*.8*p.v+p.p);g.scale(1,.3+.7*Math.abs(Math.sin(t*1.3+p.p)));g.fillStyle=p.p>6?'#e8364f':'#ffb3c1';g.beginPath();g.moveTo(-s*1.3,0);g.quadraticCurveTo(0,-s*1.2,s*1.4,0);g.quadraticCurveTo(0,s,-s*1.3,0);g.fill()}g.restore()}};
 const tick=n=>{if(!run)return;const d=Math.min(.05,(n-last)/1000);last=n;t+=d;const k=1-Math.exp(-d*3);mx+=(tx-mx)*k;my+=(tw-my)*k;open.style.setProperty('--mx',mx.toFixed(3));open.style.setProperty('--my',my.toFixed(3));draw();requestAnimationFrame(tick)};
+let vid=null;
 /* the moving opening clip: wide screens only, and the still picture stays underneath if it can't load */
-let vid=null;const CLIP='https://d2ol7oe51mr4n9.cloudfront.net/user_3NXpd0ZOk0iPXANMunjeXyGwUgc/eba78192-babe-4501-9f52-e7222f1422da.mp4';
-const clip=()=>{if(vid||home.hidden||rm.matches||!matchMedia('(min-width:761px) and (min-aspect-ratio:1/1)').matches||(navigator.connection&&navigator.connection.saveData))return;vid=document.createElement('video');vid.muted=vid.loop=vid.playsInline=true;vid.setAttribute('aria-hidden','true');vid.addEventListener('playing',()=>vid.classList.add('on'));vid.src=CLIP;open.querySelector('.art').append(vid);air()};
+/* the clip came out a little smaller than the picture: this lays it exactly on top */
+const lay=()=>{if(!vid)return;const w=vid.clientWidth,h=vid.clientHeight,k=Math.max(w/1920,h/1080),x=(w-1920*k)*.72,y=(h-1080*k)*.5,a=1/.98706,b=1/.96796;vid.style.transformOrigin='0 0';vid.style.transform=`matrix(${a},0,0,${b},${x*(1-a)+4.33*k*a},${y*(1-b)+.09*k*b})`};
+const CLIP='https://d2ol7oe51mr4n9.cloudfront.net/user_3NXpd0ZOk0iPXANMunjeXyGwUgc/eba78192-babe-4501-9f52-e7222f1422da.mp4';
+const clip=()=>{if(vid||home.hidden||rm.matches||!matchMedia('(min-width:761px) and (min-aspect-ratio:1/1)').matches||(navigator.connection&&navigator.connection.saveData))return;vid=document.createElement('video');vid.muted=vid.loop=vid.playsInline=true;vid.setAttribute('aria-hidden','true');vid.addEventListener('playing',()=>vid.classList.add('on'));vid.src=CLIP;open.querySelector('.art').append(vid);lay();air()};
 if(document.readyState==='complete')setTimeout(clip);else addEventListener('load',clip);addEventListener('hashchange',()=>setTimeout(clip));
 let want=!rm.matches;function air(){const r=want&&seen.open&&!document.hidden;if(vid){if(r)vid.play().catch(()=>{});else vid.pause()}if(r&&!run){run=true;last=performance.now();requestAnimationFrame(tick)}else if(!r)run=false}
 open.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;tx=e.clientX/W*2-1;tw=e.clientY/H*2-1});open.addEventListener('pointerleave',()=>{tx=tw=0});
