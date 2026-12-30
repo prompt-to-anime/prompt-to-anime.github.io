@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Make Your Own AI Anime</title>
+<meta name="description" content="Learn to make your own AI anime episode, from one sentence to a finished video. By Your DMN Drama, the creator of Impostor.">
+<meta property="og:title" content="Make Your Own AI Anime">
+<meta property="og:description" content="I made an anime with AI. You can too.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#14163a);--ink:light-dark(#1d2056,#f1f1fb);--soft:light-dark(#4a4d7c,#b9bbe0);--line:light-dark(#1d2056,#6a6fb8);--red:#cf1030;--redtext:light-dark(#b80d29,#ff8294);--yel:#ffdf45;--ind:#1d2056}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.6 "Zen Kaku Gothic New","Hiragino Sans",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Dela Gothic One","Zen Kaku Gothic New",sans-serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4.6vw,48px)}h3{font-size:21px;line-height:1.2}p{margin:0;max-width:64ch}
+a{color:inherit}
+.band{padding:clamp(48px,7vw,96px) max(16px,calc((100vw - 1200px)/2),4vw)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 24px;border:0;border-radius:4px;background:var(--red);color:#fff;font:900 17px/1.2 "Zen Kaku Gothic New",sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{background:#a80a24}.btn.alt{background:var(--ind);color:#fff}.btn.alt:hover{background:#31367e}
+:focus-visible{outline:3px solid #2f63ff;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;gap:22px;align-items:center;padding:10px max(16px,calc((100vw - 1200px)/2),4vw)}
+nav b{font:400 18px/1.1 "Dela Gothic One",sans-serif;margin-right:auto}
+nav a:not(.btn){text-decoration:none;font-weight:700;padding:10px 0}nav a:hover:not(.btn){text-decoration:underline;text-underline-offset:5px}
+nav .btn{white-space:nowrap;min-height:44px;padding:8px 18px;font-size:16px}
+@media(max-width:760px){nav a:not(.btn){display:none}}
+.top{padding:clamp(20px,3vw,40px) max(16px,calc((100vw - 1200px)/2),4vw) clamp(24px,3vw,40px);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px 48px;align-items:end}
+h1{font-size:clamp(40px,6.4vw,76px)}
+.top div{display:grid;gap:18px;justify-items:start}
+.top p{font-size:19px}
+h1 span{display:inline-block;animation:cut .55s cubic-bezier(.2,.8,.2,1) backwards}h1 span:nth-child(2){animation-delay:.16s}h1 span:nth-child(3){animation-delay:.42s}
+@keyframes cut{from{clip-path:polygon(0 0,0 0,-30% 100%,-30% 100%);transform:translateX(-24px)}to{clip-path:polygon(0 0,140% 0,110% 100%,-30% 100%)}}
+.still *,.still *::before,.still *::after{animation-play-state:paused!important}
+.dir{background:var(--ind);color:#fff;padding:18px max(16px,calc((100vw - 1200px)/2),4vw) 20px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 32px;align-items:center}.dir[hidden]{display:none}
+.say{display:flex;gap:14px;align-items:baseline;max-width:none;min-height:1.5em;font-size:clamp(18px,2vw,23px);line-height:1.4;font-weight:700}.say b{flex:none;background:var(--yel);color:#1d2056;padding:1px 10px;font-size:15px;font-weight:900}
+#pline::after{content:"";display:inline-block;width:.5em;height:1.05em;margin-left:4px;vertical-align:-.15em;background:var(--yel);animation:blinkc 1s steps(2,jump-none) infinite}@keyframes blinkc{to{opacity:0}}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{min-height:44px;padding:8px 16px;border:2px solid #fff;border-radius:4px;background:none;color:#fff;font:700 16px/1.2 "Zen Kaku Gothic New",sans-serif;cursor:pointer}.chips button:hover{background:#31367e}.chips [aria-pressed=true],.chips [aria-pressed=true]:hover{background:#fff;color:#1d2056}
+.dir small{font-size:15px;color:#c9cbed;grid-column:1/-1}
+@media(max-width:860px){.dir{grid-template-columns:minmax(0,1fr)}.say{min-height:4.2em}}.two{display:flex!important;flex-wrap:wrap;gap:12px!important}
+@media(max-width:760px){.top{grid-template-columns:minmax(0,1fr)}}
+.desk{position:relative;background:#fff;border-block:3px solid var(--ind);--x:46;touch-action:pan-y}
+.desk svg{display:block;width:100%;height:clamp(230px,44vw,560px)}
+.desk .fin{position:absolute;inset:0;clip-path:inset(0 0 0 calc(var(--x)*1%))}
+.pen{--sk:#fff;--sh:#fff;--hr:#fff;--hi:#fff;--bgc:#fff;--wh:#fff;--ir:#fff;--ig:#fff;--pu:#dfe6ff;--mk:#fff;--st:#2c56d8;--sr:#e02447;--lid:#2c56d8;--w:2.4;--gd:#2c56d8;--gl:#fff}
+.fin{--sk:#f4cdb0;--sh:#c98f8c;--hr:#181a3c;--hi:#3b4190;--bgc:#cf1030;--wh:#fff6f0;--ir:#c80f2e;--ig:#ffcf3f;--pu:#2b0310;--mk:#a40d25;--st:#14152f;--sr:none;--lid:#14152f;--w:3;--gd:none;--gl:#fff}
+.desk line.cut{display:none}
+.bar{position:absolute;inset:0 auto 0 calc(var(--x)*1%);width:4px;margin-left:-2px;background:var(--yel);pointer-events:none}
+.bar::after{content:"";position:absolute;top:50%;left:50%;width:54px;height:54px;margin:-27px;border-radius:50%;background:var(--yel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 54 54'%3E%3Cpath d='M21 18l-9 9 9 9M33 18l9 9-9 9' fill='none' stroke='%231d2056' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");border:3px solid #1d2056}
+.desk input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+.desk input:focus-visible~.bar::after{outline:4px solid #2f63ff}
+.tag{position:absolute;bottom:14px;padding:4px 10px;background:var(--yel);color:#1d2056;font-weight:700;font-size:15px;pointer-events:none}
+.desk .gl{display:none;width:100%;height:clamp(320px,46vw,620px)}.is3d .gl{display:block}.is3d>svg{display:none!important}
+#motion{position:absolute;top:14px;right:16px;min-height:44px;padding:6px 14px;border:2px solid #fff;border-radius:4px;background:#1d2056;color:#fff;font:700 15px/1.2 "Zen Kaku Gothic New",sans-serif;cursor:pointer}#motion:hover{background:#31367e}#motion[hidden]{display:none}
+.tag.a{left:16px}.tag.b{right:16px}
+</style>
+<nav aria-label="Main"><b>Make Your Own AI Anime</b><a href="#work">My work</a><a href="#lessons">Lessons</a><a href="#try">Try it</a><a href="#price">Price</a><a href="#faq">Questions</a><a class="btn" href="#price">Get the course</a></nav>
+<div id="home">
+<header class="top">
+<h1><span>I made an anime</span> <span>with AI.</span> <span>You can too.</span></h1>
+<div><p>I'm the creator of <em>Impostor</em>, and my page has reached 1.2 million views. Now I want to help you turn the story in your head into your own first episode.</p><div class="two"><a class="btn" href="#work">See my work</a><a class="btn alt" href="#price">Get the course</a></div></div>
+</header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<clipPath id="ew"><path d="M208 330C250 262 372 238 470 322C430 392 300 408 208 330Z"/></clipPath>
+<g id="eye">
+<path d="M208 330C250 262 372 238 470 322C430 392 300 408 208 330Z" style="fill:var(--wh);stroke:var(--st);stroke-width:var(--w)"/>
+<g clip-path="url(#ew)">
+<ellipse cx="346" cy="322" rx="66" ry="80" style="fill:var(--ir);stroke:var(--st);stroke-width:var(--w)"/>
+<ellipse cx="346" cy="322" rx="45" ry="58" style="fill:none;stroke:var(--ig);stroke-width:7"/><ellipse cx="346" cy="322" rx="45" ry="58" style="fill:none;stroke:var(--gd);stroke-width:2"/>
+<ellipse cx="346" cy="322" rx="24" ry="36" style="fill:var(--pu);stroke:var(--st);stroke-width:var(--w)"/>
+<path d="M200 330C250 250 372 230 478 322L478 318C420 292 290 268 214 340Z" style="fill:var(--sh);stroke:var(--sr);stroke-width:2;opacity:.75"/>
+</g>
+<ellipse cx="318" cy="298" rx="16" ry="20" style="fill:var(--gl);stroke:var(--gd);stroke-width:2"/><circle cx="376" cy="352" r="8" style="fill:var(--gl);stroke:var(--gd);stroke-width:2"/>
+<path d="M176 344C222 254 372 208 486 326C384 250 270 258 212 330L176 344Z" style="fill:var(--lid)"/>
+<path d="M196 334L158 322L206 312M216 304L186 282L232 288" style="fill:var(--lid)"/>
+<path d="M262 378C318 396 380 390 426 364" style="fill:none;stroke:var(--st);stroke-width:4;stroke-linecap:round"/>
+<path d="M214 262C286 208 392 208 464 262" style="fill:none;stroke:var(--st);stroke-width:var(--w)"/>
+<path d="M176 214C268 160 390 176 506 252C400 212 276 200 176 214Z" style="fill:var(--hr);stroke:var(--st);stroke-width:var(--w)"/>
+<path d="M312 398C304 446 316 500 306 620L330 620C336 520 326 450 334 398Z" style="fill:var(--mk);stroke:var(--st);stroke-width:var(--w)"/>
+</g>
+<symbol id="face" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice">
+<path d="M-900 -200H2100V800H-900Z" style="fill:var(--bgc)"/>
+<g style="fill:var(--hi)"><path d="M-40 90l26 9-20 16zM40 300l18-14 8 22zM92 480l30 6-22 18zM1170 150l24-10 2 24zM1110 420l28 10-18 16zM1230 330l22-8-4 26zM-120 420l30-8-8 26zM1300 500l30-8-8 26z"/></g>
+<path d="M108 -40C96 220 118 430 236 640H964C1082 430 1104 220 1092 -40Z" style="fill:var(--sk);stroke:var(--st);stroke-width:var(--w)"/>
+<path d="M108 -40C100 60 104 150 116 240C300 150 420 300 560 214C600 300 640 300 690 206C800 290 930 150 1084 240C1096 150 1100 60 1092 -40Z" style="fill:var(--sh);stroke:var(--sr);stroke-width:2.4"/>
+<path d="M1092 -40C1104 220 1082 430 964 640H850C940 520 1010 380 1030 230Z" style="fill:var(--sh);stroke:var(--sr);stroke-width:2.4;opacity:.8"/>
+<use href="#eye"/><use href="#eye" transform="translate(1200 0) scale(-1 1)"/>
+<path d="M590 470L574 516L608 522" style="fill:none;stroke:var(--st);stroke-width:4;stroke-linecap:round;stroke-linejoin:round"/>
+<path d="M-60 -60C-30 180 20 380 120 620C110 460 130 300 150 200C190 260 200 300 196 372C240 280 262 190 280 118C330 196 372 236 392 300C416 206 430 140 470 70C520 170 560 240 612 338C616 220 640 150 668 62C720 130 768 180 812 258C822 180 850 130 890 84C930 160 976 230 1006 352C1020 270 1036 220 1052 180C1082 300 1090 460 1078 620C1180 400 1240 180 1260 -60Z" style="fill:var(--hr);stroke:var(--st);stroke-width:var(--w)"/>
+<path d="M190 -20C206 60 214 110 210 170C240 110 250 50 252 -20ZM430 -20C420 40 410 80 396 130C440 90 470 40 480 -20ZM720 -20C740 50 770 100 802 140C800 80 790 30 782 -20ZM960 -20C968 60 984 120 1004 180C1020 110 1022 40 1018 -20Z" style="fill:var(--hi);stroke:var(--sr);stroke-width:2"/>
+<g style="stroke:var(--gd);stroke-width:1.4;opacity:.55;fill:none"><path d="M600 -40V640M60 326H1140M60 400H1140"/><ellipse cx="346" cy="322" rx="150" ry="112"/><ellipse cx="854" cy="322" rx="150" ry="112"/></g>
+</symbol></defs></svg>
+<figure class="desk" id="desk" style="margin:0">
+<svg class="pen" aria-hidden="true"><use href="#face"/></svg>
+<svg class="fin" role="img" aria-label="Close-up of an anime swordsman with glowing crimson eyes and red tear marks"><use href="#face"/></svg>
+<input type="range" id="wipe" min="4" max="96" value="46" aria-label="Slide from pencil drawing to finished frame">
+<span class="bar"></span><span class="tag a">Pencil drawing</span><span class="tag b">Finished frame</span>
+<button type="button" id="motion" hidden>Pause</button>
+</figure>
+<div class="dir"><p class="say"><b>Prompt</b><span id="pline" aria-hidden="true"></span></p>
+<div class="chips" role="group" aria-label="Choose a prompt for the scene"><button type="button" data-scene="Close-up, crimson eyes, strong wind from the left." aria-pressed="true">Wind</button><button type="button" data-scene="Same hero, blue moonlight, heavy rain." aria-pressed="false">Night rain</button><button type="button" data-scene="His power wakes up. Golden eyes, hair lifting, sparks rising." aria-pressed="false">Power</button><button type="button" data-scene="Soft pink sunset, falling petals, calm face." aria-pressed="false">Sunset</button></div>
+<small>A live demo of how a prompt changes a scene.</small></div>
+
+<style>
+.work{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 64px;align-items:start}
+.work blockquote{margin:0;font:400 clamp(25px,3.1vw,38px)/1.32 "Dela Gothic One","Zen Kaku Gothic New",sans-serif;text-wrap:pretty}
+.work .txt{display:grid;gap:18px;font-size:18px}
+.nums{background:var(--ind);color:#fff;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px 64px;align-items:end}
+.nums dl,.nums dd{margin:0}.nums dl{display:grid;gap:24px}.nums dl div{display:flex;flex-direction:column-reverse}
+.nums dd{font:400 clamp(34px,4.4vw,54px)/1.05 "Dela Gothic One",sans-serif;font-variant-numeric:tabular-nums}
+.nums .big dd{font-size:clamp(84px,17vw,220px);line-height:.95;color:var(--yel)}.nums dt{font-size:17px;margin-top:8px}
+.nums .big dt{font-size:20px;font-weight:700}
+.nums .go{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:12px}.nums .go .btn{background:var(--yel);color:#1d2056}.nums .go .btn:hover{background:#ffeb85}
+.next{background:var(--red);color:#fff}.next,.end,.nums{position:relative;isolation:isolate;overflow:clip}
+.next::before,.end::before{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:max(220vw,2200px);aspect-ratio:1;margin:calc(max(220vw,2200px)/-2) 0 0 calc(max(220vw,2200px)/-2);background:repeating-conic-gradient(#bd0d2a 0 5deg,transparent 5deg 13deg);animation:spin 90s linear infinite}.end::before{background:repeating-conic-gradient(#272b6b 0 5deg,transparent 5deg 13deg)}@keyframes spin{to{transform:rotate(1turn)}}
+.nums::before{content:"";position:absolute;z-index:-1;inset:0 -1800px 0 0;background:linear-gradient(90deg,transparent 0px,#3d429a 0px 420px,transparent 420px) 0 14%/1800px 3px repeat-x,linear-gradient(90deg,transparent 700px,#3d429a 700px 1320px,transparent 1320px) 0 31%/1800px 5px repeat-x,linear-gradient(90deg,transparent 240px,#3d429a 240px 540px,transparent 540px) 0 52%/1800px 3px repeat-x,linear-gradient(90deg,transparent 1000px,#3d429a 1000px 1520px,transparent 1520px) 0 68%/1800px 4px repeat-x,linear-gradient(90deg,transparent 60px,#3d429a 60px 760px,transparent 760px) 0 86%/1800px 5px repeat-x;animation:spd 2.4s linear infinite}@keyframes spd{to{transform:translateX(-1800px)}}
+.next h2{font-size:clamp(34px,6vw,72px);max-width:15ch}
+.next .txt{display:grid;gap:18px;margin:32px 0 0 auto;max-width:620px;font-size:20px}.next .btn{justify-self:start;background:var(--yel);color:#1d2056;margin-top:8px}.next .btn:hover{background:#ffeb85}
+@media(max-width:800px){.work,.nums{grid-template-columns:minmax(0,1fr)}.next .txt{margin-left:0;font-size:18px}}
+</style>
+<section class="band work" id="work"><h2>It started with one sentence</h2>
+<div class="txt"><blockquote>A poor village boy can see the monsters behind human faces.</blockquote>
+<p>That sentence became <em>Impostor</em>, the AI anime series on my page, Your DMN Drama. The hero, Ren, is a nobody who becomes a samurai. The people he trusts may be the ones he has to fight.</p>
+<p>I write the story, design the characters, direct each shot with a prompt, and edit the clips into episodes. I share them on Facebook, and the series is planned to run until episode 18.</p></div></section>
+<section class="band nums" aria-label="My page in numbers"><dl class="big"><div><dt>total views on my page</dt><dd data-n="1.2" data-s="M">1.2M</dd></div></dl>
+<dl><div><dt>followers on Facebook</dt><dd data-n="10" data-s="K">10K</dd></div><div><dt>engagements on my posts</dt><dd data-n="67519" data-s="">67,519</dd></div></dl>
+<div class="go"><a class="btn" href="https://www.facebook.com/yourdmndrama" target="_blank" rel="noopener">Watch Impostor on Facebook</a></div></section>
+<section class="band next"><h2>To the next creator</h2><div class="txt">
+<p>Maybe you have carried a hero in your head for years. You know the face, the enemy and the last scene. You are only waiting until you feel ready.</p>
+<p>Ren wasn't ready either. He was a nobody holding a sword, and he took the first step anyway.</p>
+<p>Your first episode won't be perfect. Make it, share it, then make the next one better. Somewhere, a viewer is waiting for a story that only you can tell.</p>
+<a class="btn" href="#lessons">See how to start</a></div></section>
+
+<style>
+.ep{display:grid;gap:28px}
+.sheet{display:grid;grid-template-columns:6fr 6fr 6fr 7fr 5fr;border:3px solid var(--line)}
+.sheet div{padding:16px 14px 20px;border-left:1.5px solid var(--line);display:grid;gap:6px;align-content:start}
+.sheet div:first-child{border-left:0}.sheet div:last-child{background:var(--red);color:#fff}
+.shot{position:relative}.mini{display:block;width:100%;aspect-ratio:16/9;overflow:hidden;margin-bottom:8px;border-radius:2px}.mini .bg{fill:#1d2056}
+.mini *{transform-box:view-box;transform-origin:50% 50%}
+.shot::after{content:"";position:absolute;left:0;bottom:0;height:6px;width:100%;background:var(--yel);transform:scaleX(0);transform-origin:0 50%;animation:p1 30s linear infinite}
+.shot:nth-child(2)::after{animation-name:p2}.shot:nth-child(3)::after{animation-name:p3}.shot:nth-child(4)::after{animation-name:p4}.shot:nth-child(5)::after{animation-name:p5}
+@keyframes p1{0%{transform:scaleX(0)}20%,99.9%{transform:scaleX(1)}}@keyframes p2{0%,20%{transform:scaleX(0)}40%,99.9%{transform:scaleX(1)}}@keyframes p3{0%,40%{transform:scaleX(0)}60%,99.9%{transform:scaleX(1)}}@keyframes p4{0%,60%{transform:scaleX(0)}83.3%,99.9%{transform:scaleX(1)}}@keyframes p5{0%,83.3%{transform:scaleX(0)}100%{transform:scaleX(1)}}
+.m-jump{animation:mj 3s cubic-bezier(.3,.7,.4,1) infinite}@keyframes mj{0%{transform:translate(-70px,34px)}45%,60%{transform:none}100%{transform:translate(100px,26px)}}
+.m-glint{animation:mg 3s linear infinite;opacity:0}@keyframes mg{0%,46%{opacity:0;transform:scaleX(0)}50%{opacity:1;transform:none}58%,100%{opacity:0}}
+.m-far{animation:mf 6s ease-in-out infinite alternate}@keyframes mf{to{transform:translateX(-14px)}}.m-gate{animation:mz 6s ease-in-out infinite alternate}@keyframes mz{to{transform:scale(1.22)}}.m-walk{animation:mw .5s ease-in-out infinite alternate}@keyframes mw{to{transform:translateY(2.5px)}}
+.m-shade{animation:ms 4s ease-in-out infinite alternate}@keyframes ms{from{transform:translateY(-34px)}to{transform:translateY(-6px)}}.m-smile{transform-origin:50% 60%;animation:mm 4s ease-in-out infinite alternate}@keyframes mm{from{transform:scale(.5,.35)}to{transform:scale(1.15,1.2)}}
+.m-l{animation:ml 1.8s cubic-bezier(.6,0,.9,.4) infinite}@keyframes ml{0%{transform:translate(-70px,44px)}35%,75%{transform:none}100%{transform:translate(-70px,44px)}}.m-r{animation:mr 1.8s cubic-bezier(.6,0,.9,.4) infinite}@keyframes mr{0%{transform:translate(70px,44px)}35%,75%{transform:none}100%{transform:translate(70px,44px)}}
+.m-hit{animation:mh 1.8s ease-out infinite}@keyframes mh{0%,34%{transform:scale(0)}40%{transform:scale(1.15)}75%{transform:scale(.7) rotate(12deg)}80%,100%{transform:scale(0)}}.m-burst{animation:mb 1.8s linear infinite}@keyframes mb{0%,34%{opacity:0}38%{opacity:1;transform:none}75%{opacity:.6;transform:rotate(14deg)}80%,100%{opacity:0}}
+.m-door{transform-origin:29% 50%;animation:md 5s ease-in-out infinite}@keyframes md{0%,15%{transform:none}55%,85%{transform:scaleX(.25)}100%{transform:none}}.m-eyes{animation:me 5s steps(1) infinite}@keyframes me{0%,62%{transform:none}63%,66%{transform:scaleY(.1)}67%,100%{transform:none}}
+.sheet b{font:400 19px/1.15 "Dela Gothic One",sans-serif}.sheet span{font-size:15px;line-height:1.45}.sheet small{font-size:14px;font-weight:700}
+@media(max-width:1000px){.sheet{grid-template-columns:minmax(0,1fr)}.sheet div{border-left:0;border-top:1.5px solid var(--line);grid-template-columns:104px minmax(0,1fr)}.sheet div:first-child{border-top:0}.sheet span{grid-column:2}.sheet .mini{grid-column:1/-1;grid-row:1}.sheet small{grid-row:2/4}}
+</style>
+<section class="band ep">
+<h2>Your first episode is 30 seconds long</h2>
+<p>You start with five shots. Each one has a job, and the last one makes people wait for the next episode. This is how I planned episode 4 of <em>Impostor</em>.</p>
+<div class="sheet">
+<div class="shot"><svg class="mini" viewBox="0 0 160 90" aria-hidden="true"><path class="bg" d="M0 0H160V90H0z"/><circle cx="118" cy="26" r="15" fill="#ffdf45"/><path d="M0 90V70L34 56 70 70V90z" fill="#0d1030"/><g class="m-jump"><path d="M66 44l9-14 8 4 9 16-7 14-6-9-8 10-3-3 4-10z" fill="#0d1030"/><path d="M84 38L122 20 86 42z" fill="#fff"/></g><path class="m-glint" d="M20 74L150 14 24 78z" fill="#fff"/></svg><small>0 to 6 s</small><b>Hook</b><span>An assassin comes for the hero at night.</span></div>
+<div class="shot"><svg class="mini" viewBox="0 0 160 90" aria-hidden="true"><path class="bg" d="M0 0H160V90H0z" style="fill:#ff9fb0"/><circle cx="80" cy="50" r="24" fill="#fff0c0"/><path class="m-far" d="M-20 72L20 44 52 66 90 38 130 66 184 46V90H-20z" fill="#d9607c"/><g class="m-gate" fill="#cf1030"><path d="M34 26H126V34H34zM28 14Q80 22 132 14V22Q80 29 28 22zM44 34H53V90H44zM107 34H116V90H107z"/></g><path class="m-walk" d="M77 90V70l-3-8 6-7 6 7-3 8V90z" fill="#1d2056"/></svg><small>6 to 12 s</small><b>New place</b><span>He arrives at the academy gate.</span></div>
+<div class="shot"><svg class="mini" viewBox="0 0 160 90" aria-hidden="true"><path class="bg" d="M0 0H160V90H0z" style="fill:#0d1030"/><path d="M40 -5Q80 -20 120 -5L112 54Q80 96 48 54z" fill="#f4cdb0"/><path class="m-shade" d="M36 -10H124V46H36z" fill="#1d2056"/><path d="M56 26l16 5-16 3zM104 26l-16 5 16 3z" fill="#fff"/><path class="m-smile" d="M58 50Q80 72 102 50Q80 60 58 50z" fill="#cf1030"/></svg><small>12 to 18 s</small><b>Threat</b><span>The headmaster smiles at him.</span></div>
+<div class="shot"><svg class="mini" viewBox="0 0 160 90" aria-hidden="true"><path class="bg" d="M0 0H160V90H0z" style="fill:#cf1030"/><g class="m-burst" fill="#ffdf45"><path d="M80 45L76 -20 84 -20zM80 45L76 110 84 110zM80 45L-10 41V49zM80 45L170 41V49zM80 45L10 -16 16 -20zM80 45L150 106 144 110zM80 45L150 -16 144 -20zM80 45L10 106 16 110z"/></g><path class="m-l" d="M8 82L92 26 96 30 14 88z" fill="#fff"/><path class="m-r" d="M152 82L68 26 64 30 146 88z" fill="#1d2056"/><path class="m-hit" d="M80 14L87 36 108 28 94 45 112 58 89 56 80 78 71 56 48 58 66 45 52 28 73 36z" fill="#fff"/></svg><small>18 to 25 s</small><b>Conflict</b><span>He loses a duel on purpose.</span></div>
+<div class="shot"><svg class="mini" viewBox="0 0 160 90" aria-hidden="true"><path class="bg" d="M0 0H160V90H0z" style="fill:#0d1030"/><path d="M46 8H114V90H46z" fill="#05061a"/><g class="m-eyes" fill="#ff3350"><path d="M62 40l14 5-13 4zM98 40l-14 5 13 4zM56 62l9 3-8 3zM80 63l-8 3 8 2zM104 60l-9 3 9 3z"/></g><g class="m-door" fill="#6b3a2c"><path d="M46 8H114V90H46z"/><path d="M54 16H106V42H54zM54 50H106V82H54z" fill="#4c271d"/><circle cx="106" cy="50" r="3" fill="#ffdf45"/></g></svg><small>25 to 30 s</small><b>Cliffhanger</b><span>The monsters are already at his door.</span></div>
+</div></section>
+
+<style>
+#lessons{background:var(--yel);color:#1d2056}
+#lessons ol{list-style:none;margin:34px 0 0;padding:0;columns:2;column-gap:56px}
+#lessons li{break-inside:avoid;display:grid;grid-template-columns:52px minmax(0,1fr);gap:4px 14px;padding:15px 0;border-top:2px solid #1d2056}
+#lessons li>b{font:400 30px/1 "Dela Gothic One",sans-serif}#lessons li span{font-size:16px;line-height:1.5}
+#lessons h3{font-size:19px;margin-bottom:4px}
+@media(max-width:800px){#lessons ol{columns:1}}
+</style>
+<section class="band" id="lessons"><h2>14 lessons and a prompt library</h2><ol id="mods"></ol></section>
+
+<style>
+.try{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px 56px;align-items:start}
+.try form{display:grid;gap:16px}.try label{display:grid;gap:6px;font-weight:700}
+select{font:500 16px/1.3 "Zen Kaku Gothic New",sans-serif;min-height:48px;padding:8px 12px;border:2px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);width:100%}
+.out{background:var(--ind);color:#fff;padding:22px 22px 24px;display:grid;gap:14px}
+.out pre{margin:0;white-space:pre-wrap;font:500 15.5px/1.6 "Zen Kaku Gothic New",sans-serif;min-height:15em}
+.out .btn{justify-self:start;background:var(--yel);color:#1d2056}.out .btn:hover{background:#ffeb85}
+.intro{display:grid;gap:14px;margin-bottom:6px}
+.fs{justify-self:start;padding:5px 12px;background:var(--yel);color:#1d2056;font-weight:900;font-size:16px}
+.lb{display:flex;flex-wrap:wrap;gap:2px 12px;justify-content:space-between;align-items:baseline}.lb small{font-size:15px;font-weight:500;color:var(--soft)}
+.buy{grid-column:1/-1;background:var(--red);color:#fff;padding:26px 28px;display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between}
+.buy>div:first-child{flex:1 1 320px;display:grid;gap:8px}.buy h3{font-size:24px}.bb{display:flex;flex-wrap:wrap;gap:12px}.bb .btn{background:#fff;color:#1d2056;white-space:pre}.bb .btn:hover{background:#eceef8}.bb .y{background:var(--yel)}.bb .y:hover{background:#ffeb85}
+@media(max-width:800px){.try{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band try" id="try">
+<div><div class="intro"><span class="fs">Free sample</span><h2>Build a prompt now</h2><p>Try 3 choices from each list and copy the result into your video tool. Buy a package to unlock the rest.</p></div>
+<form id="f"><label for="s0"><span class="lb">Style<small>3 free, 12 when you buy</small></span><select id="s0"></select></label><label for="s1"><span class="lb">Camera angle<small>3 free, 11 when you buy</small></span><select id="s1"></select></label><label for="s2"><span class="lb">Light<small>3 free, 7 when you buy</small></span><select id="s2"></select></label><label for="s3"><span class="lb">Feeling<small>3 free, 6 when you buy</small></span><select id="s3"></select></label></form></div>
+<div class="out"><pre id="o"></pre><button class="btn" id="cp" type="button">Copy prompt</button></div>
+<div class="buy"><div><h3>Unlock the full prompt library</h3><p>Get all 12 styles, 11 camera angles, 7 kinds of light and 6 feelings, plus the full prompt builder.</p></div>
+<div class="bb"><a class="btn" href="#package-templates">Buy templates, <span data-u="$9" data-p="₱399"></span></a><a class="btn y" href="#package-course">Buy the full course, <span data-u="$19" data-p="₱899"></span></a></div></div>
+</section>
+
+<style>
+#price .head{display:flex;flex-wrap:wrap;gap:18px 32px;justify-content:space-between;align-items:end;margin-bottom:32px}
+.cur{display:flex;border:2px solid var(--line);border-radius:4px;overflow:hidden}
+.cur button{min-height:44px;padding:6px 18px;border:0;background:none;color:inherit;font:700 16px "Zen Kaku Gothic New",sans-serif;cursor:pointer}
+.cur [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.plans{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);align-items:stretch;border:3px solid var(--line)}
+.plan{padding:28px 24px;display:flex;flex-direction:column;gap:16px}
+.plan.main{background:var(--red);color:#fff}
+.plan .amt{font:400 clamp(38px,5vw,54px)/1 "Dela Gothic One",sans-serif}.plan.main .amt{font-size:clamp(54px,8vw,88px)}
+.plan ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;font-size:16px;line-height:1.45}
+.plan li{padding-left:26px;position:relative}.plan li::before{content:"";position:absolute;left:2px;top:.35em;width:12px;height:6px;border:solid currentColor;border-width:0 0 3px 3px;transform:rotate(-45deg)}
+.plan .btn{margin-top:auto}.plan.main .btn{background:var(--yel);color:#1d2056}.plan.main .btn:hover{background:#ffeb85}
+.plan small{font-size:15px;line-height:1.45}
+.plan .btn[disabled]{background:none;color:inherit;border:2px solid currentColor;cursor:default}
+#msg{margin-top:18px;font-weight:700;min-height:1.6em}
+@media(max-width:860px){.plans{grid-template-columns:minmax(0,1fr)}.plan.main{order:-1}}
+.more{font-weight:700;font-size:16px;text-underline-offset:4px;align-self:start;min-height:44px;display:inline-flex;align-items:center}
+.plan .more{margin-top:auto}.plan .more+.btn{margin-top:0}
+#compare{padding-top:0}#compare table{width:100%;border-collapse:collapse;margin-top:28px;table-layout:fixed}
+#compare th,#compare td{padding:14px 12px;border-bottom:1.5px solid var(--line);text-align:center;vertical-align:middle}
+#compare th:first-child,#compare td:first-child{text-align:left;width:52%;padding-left:0}
+#compare thead th{border-bottom:3px solid var(--line);font-size:16px;line-height:1.25;vertical-align:bottom}
+#compare tbody th{font-weight:900;font-size:19px;padding-top:34px;text-align:left}
+#compare td b{display:block;font-weight:900;line-height:1.35}#compare td small{display:block;font-size:15px;line-height:1.45;color:var(--soft)}
+#compare .y{display:inline-block;width:20px;height:10px;border:solid var(--redtext);border-width:0 0 4px 4px;transform:rotate(-45deg)}
+#compare .pr{display:block;margin-top:6px;font:400 clamp(22px,3vw,32px)/1.1 "Dela Gothic One",sans-serif;color:var(--redtext)}
+#compare .n{color:var(--soft)}
+@media(max-width:600px){#compare th,#compare td{padding:12px 4px;font-size:15px}#compare thead th{font-size:13px}#compare th:first-child,#compare td:first-child{width:49%}#compare td small{font-size:14px}}
+</style>
+<section class="band" id="price">
+<div class="head"><div class="intro"><h2>Pay once and keep it</h2><p>Video and music tools are separate. You choose your own plans for those.</p></div>
+<div class="cur" role="group" aria-label="Currency"><button type="button" id="usd" aria-pressed="true">US dollars</button><button type="button" id="php" aria-pressed="false">Pesos</button></div></div>
+<div class="plans">
+<div class="plan"><h3>Templates</h3><div class="amt" data-u="$9" data-p="₱399"></div><ul><li>Style, character and prompt templates</li><li>Shot list and episode planner</li><li>Prompt library and prompt builder</li></ul><a class="btn alt" href="#package-templates">Buy templates</a></div>
+<div class="plan main"><h3>Full course</h3><div class="amt" data-u="$19" data-p="₱899"></div><small data-u="Launch price for the first 50 buyers. After that it is $29." data-p="Launch price for the first 50 buyers. After that it is ₱1,499."></small><ul><li>All 14 lessons, with real Impostor prompts</li><li>Every template and the full prompt library</li><li>Prompt builder and online learning area</li><li>Lessons for CapCut, posters and Suno music videos</li><li>A 7-day plan for your first episode</li></ul><a class="btn" href="#package-course">Buy the full course</a></div>
+</div><p style="margin-top:20px"><a class="more" href="#compare">Compare the two packages</a></p></section>
+<section class="band" id="compare"><h2>What's inside each package</h2>
+<table><thead><tr><th scope="col">You get</th><th scope="col">Templates<span class="pr" data-u="$9" data-p="₱399"></span></th><th scope="col">Full course<span class="pr" data-u="$19" data-p="₱899"></span></th></tr></thead><tbody id="cmp"></tbody></table></section>
+
+<style>
+#faq{background:light-dark(#f1f1f7,#1b1e4b)}
+#faq div{margin-top:28px;border-bottom:2px solid var(--line)}
+details{border-top:2px solid var(--line)}summary{cursor:pointer;padding:18px 44px 18px 0;font-weight:900;font-size:19px;list-style:none;position:relative}
+summary::-webkit-details-marker{display:none}summary::after{content:"";position:absolute;right:8px;top:1.55em;width:11px;height:11px;border:solid var(--redtext);border-width:0 3px 3px 0;transform:rotate(45deg)}
+details[open] summary::after{transform:rotate(225deg);top:1.8em}details p{padding:0 44px 22px 0}
+.end{background:var(--ind);color:#fff;display:grid;gap:22px;justify-items:start}.end .btn{background:var(--yel);color:#1d2056}.end .btn:hover{background:#ffeb85}
+footer{background:var(--ind);color:#fff;border-top:2px solid #6a6fb8;padding:28px max(16px,calc((100vw - 1200px)/2),4vw);display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;font-size:15px}
+</style>
+<section class="band" id="faq"><h2>Questions</h2><div>
+<details open><summary>I'm a total beginner. Can I do this?</summary><p>Yes. You start with one sentence about your story and copy the templates from there.</p></details>
+<details><summary>Do I need to draw?</summary><p>No. You describe your characters in words, then choose the best result.</p></details>
+<details><summary>What will the tools cost?</summary><p>Expect a paid Higgsfield plan for video. Suno Pro is $10 a month if you want to earn from a song. CapCut has a free version, but automatic subtitles may need CapCut Pro. The course shows how to save credits with 480p clips.</p></details>
+<details><summary>Can I make videos longer than 45 seconds?</summary><p>Yes. AI clips stop at 45 seconds, so you plan a longer episode in parts and join them in CapCut. Lesson 10 shows how.</p></details>
+<details><summary>Will I make money from my anime?</summary><p>I can't promise that. The course teaches you to make and publish a series. Results depend on your story and your audience.</p></details>
+<details><summary>Can I sell what I make?</summary><p>Higgsfield and Suno's paid plans allow commercial use. Use your own original characters and check the current terms before you sell.</p></details>
+</div></section>
+<section class="band end"><h2>Your hero is waiting for episode 1</h2><a class="btn" href="#price">Get the course</a></section>
+</div>
+<style>
+#pkg .ph{font-size:clamp(34px,5vw,58px);margin:10px 0 24px}
+.ms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.ms button{text-align:left;padding:14px 16px;border:3px solid var(--line);border-radius:4px;background:none;color:var(--ink);font:500 16px/1.4 "Zen Kaku Gothic New",sans-serif;cursor:pointer}.ms b{display:block;font-size:19px;font-weight:900}.ms [aria-pressed=true]{background:var(--yel);color:#1d2056;border-color:#1d2056}
+.pay{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:32px 64px;align-items:start;margin-top:28px}
+.qr{background:var(--red);color:#fff;padding:26px;display:grid;gap:16px;justify-items:center;text-align:center;font-size:17px}.qr>b{font:400 24px/1.25 "Dela Gothic One",sans-serif}.qr img{width:100%;max-width:320px;height:auto;aspect-ratio:1;background:#fff}.qr .btn{background:var(--yel);color:#1d2056;width:100%}.qr .btn:hover{background:#ffeb85}
+.st{margin:0;padding:0;list-style:none;counter-reset:n;display:grid;gap:32px}.st>li{counter-increment:n;display:grid;grid-template-columns:48px minmax(0,1fr)}.st>li>*{grid-column:2}.st>li::before{content:counter(n);grid-row:1;font:400 30px/1.1 "Dela Gothic One",sans-serif;color:var(--redtext)}.st h2{font-size:25px;margin-bottom:8px}
+#rf{display:grid;gap:14px;margin:18px 0 12px;max-width:520px}#rf label{display:grid;gap:6px;font-weight:700}#rf input{font:500 17px/1.3 "Zen Kaku Gothic New",sans-serif;min-height:50px;padding:8px 12px;border:2px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);width:100%}
+.rb{display:flex;flex-wrap:wrap;gap:10px}.rb .line{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}.rb .line:hover{background:light-dark(#eceef8,#272b6b)}#rs{min-height:1.6em;font-weight:700;color:var(--redtext);white-space:pre-line}.to{overflow-wrap:anywhere}
+@media(max-width:860px){.pay{grid-template-columns:minmax(0,1fr)}.qr{justify-self:stretch}.st>li{grid-template-columns:40px minmax(0,1fr)}}@media(max-width:600px){.ms{grid-template-columns:minmax(0,1fr)}.ms button{padding:10px 14px}}
+#pkg{padding-top:clamp(20px,3vw,36px)}
+#pkg .back{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-underline-offset:4px}
+.pg{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px 64px;align-items:start;margin-top:12px}
+.pg h1{font-size:clamp(36px,5.6vw,64px);margin-bottom:18px}.pg .lead{font-size:19px;margin-bottom:12px}
+.pg h2{font-size:24px;margin:36px 0 6px}.pg dl{margin:0}.pg dl div{padding:12px 0;border-bottom:1.5px solid var(--line)}
+.pg dt{font-weight:900}.pg dd{margin:0;color:var(--soft);font-size:16px}
+.pg ol.ls{margin:0;padding-left:26px;columns:2;column-gap:32px}.pg ol.ls li{padding:5px 0;break-inside:avoid}
+.pg pre{margin:10px 0 0;padding:20px;background:var(--ind);color:#fff;white-space:pre-wrap;font:500 15.5px/1.6 "Zen Kaku Gothic New",sans-serif}
+.box{position:sticky;top:84px;background:var(--red);color:#fff;padding:28px 26px;display:grid;gap:16px}
+.box .amt{font:400 clamp(54px,7vw,80px)/1 "Dela Gothic One",sans-serif}
+.box .btn{background:var(--yel);color:#1d2056}.box .btn:hover{background:#ffeb85}
+.box .btn[disabled]{background:none;color:#fff;border:2px solid #fff;cursor:default}
+.box ol{margin:0;padding-left:22px;display:grid;gap:8px;font-size:16px;line-height:1.45}.box b{font-weight:900}.box small{font-size:15px;line-height:1.45}
+.box .cur{border-color:#fff;justify-self:start}.box .cur [aria-pressed=true]{background:#fff;color:#a80a24}
+@media(max-width:860px){.pg{grid-template-columns:minmax(0,1fr)}.box{position:static;grid-row:1}.pg ol.ls{columns:1}}
+</style>
+<section class="band" id="pkg" tabindex="-1" hidden></section>
+<footer><span>Make Your Own AI Anime, by Your DMN Drama, the creator of Impostor</span><span>All characters on this page are original.</span></footer>
+<script>
+{
+/* YOUR PAYMENT DETAILS, the same ones as on your Pip site */
+const MAIL="pipportfolios@gmail.com";
+/* The web app link from Google Apps Script. If it is empty, buyers email their receipt themselves. */
+const RECEIPT_URL="https://script.google.com/macros/s/AKfycbzjshIdSX2ZndxA5xSpi9N1GJKva1tgQGP3n_81XJEClC5s6KgMxdKLAWhczJIFuaWLZA/exec";
+const PAY={
+instapay:{n:"InstaPay",w:"Philippines, pay in pesos",c:"p",img:"pay-instapay.png",who:"The account name should show as PB Jin.",how:"Scan the code with your bank or e-wallet app and enter the amount. If you are on your phone, take a screenshot of the code and upload it in the app's QR scanner."},
+paypal:{n:"PayPal",w:"Other countries, pay in US dollars",c:"u",img:"pay-paypal.png",who:"",link:"https://www.paypal.com/qrcodes/p2pqrc/6FXUUNBD5QVWY",how:"Scan the code with your phone, or press Open PayPal. Enter the amount in US dollars."},
+wise:{n:"Wise",w:"Other countries, pay in US dollars",c:"u",img:"pay-wise.png",who:"The Wise link should end in maryjanemagkilatb.",link:"https://wise.com/pay/me/maryjanemagkilatb",how:"Scan the code with your phone, or press Open Wise. Enter the amount in US dollars."}};
+const $=i=>document.getElementById(i),all=q=>[...document.querySelectorAll(q)];
+$('wipe').addEventListener('input',e=>$('desk').style.setProperty('--x',e.target.value));
+const M=[["Start here","The whole process in seven steps."],["Tools and budget","What to use, what it costs and how 480p saves credits."],["Build the story","One strong sentence, then 12 episodes."],["Lock your style","One block of words that keeps every clip looking the same."],["Design your characters","Character sheets, so faces stop changing."],["Write prompts that work","Eight labels and a clock, one shot at a time."],["Direct a full scene","A complete 45-second scene in one prompt."],["Pacing, hooks and cliffhangers","Where the biggest hit goes, and where to cut."],["Generate clips and voices","What to accept, trim or redo."],["Edit longer episodes in CapCut","Join parts, add subtitles, make a thumbnail."],["Pictures and posters","Let an AI chat write your poster prompts."],["Music videos with Suno","Write the song, then cut to the beat."],["Publish and grow","Teasers, captions and platform rules."],["Fixes and a 7-day plan","Solve the usual problems and finish episode 1."]];
+$('mods').innerHTML=M.map((m,i)=>`<li><b>${i+1}</b><div><h3>${m[0]}</h3><span>${m[1]}</span></div></li>`).join('');
+const K=[["Templates to copy"],
+["Style block","The paragraph that keeps every clip in one look",1,1],["Character sheet and character block","Keeps faces, hair and outfits the same",1,1],["Single-shot prompt","Eight labels, timed second by second",1,1],["Full 45-second scene prompt","One prompt with every shot in it",1,1],["Hook and cliffhanger prompts","For the first 3 and last 5 seconds",1,1],["Poster, song and post caption templates","For AI images, Suno and social media",1,1],["Episode planner","A five-shot plan to reuse for each episode",1,1],
+["Prompt library"],
+["12 style blocks","Dark samurai, 1990s cel, romance, mecha and more",1,1],["11 camera angles and 9 camera moves","With the words to paste",1,1],["5 shot sets and 8 pacing templates","Villain entrance, chase, awakening and more",1,1],["Light, sound, voices, powers and emotions","Short lines to mix into any scene",1,1],
+["Prompt builder","Choose from menus and copy the finished request",1,1],
+["Lessons"],
+["14 step-by-step lessons","From your first idea to a published episode",0,1],["Real Impostor prompts, explained","See why each part is there",0,1],["CapCut lesson","Longer episodes, subtitles and thumbnails",0,1],["Suno music video lesson","Lyrics, song map and cutting to the beat",0,1],["Fix-it table and 7-day plan","For your first episode",0,1],["Online learning area","Search, progress and tasks for every lesson",0,1]];
+$('cmp').innerHTML=K.map(r=>r.length<2?`<tr><th colspan="3" scope="colgroup">${r[0]}</th></tr>`:`<tr><td><b>${r[0]}</b><small>${r[1]}</small></td>${r.slice(2).map(v=>`<td>${v?'<span class="y" role="img" aria-label="Included"></span>':'<span class="n">No</span>'}</td>`).join('')}</tr>`).join('');
+/* numbers count up once when they come into view */
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&'IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const d=e.target,end=d.textContent,n=+d.dataset.n,t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/1300),v=n*(1-Math.pow(1-k,4));if(k<1){d.textContent=(n<10?v.toFixed(1):Math.round(v).toLocaleString('en-US'))+d.dataset.s;requestAnimationFrame(f)}else d.textContent=end};requestAnimationFrame(f)}),{threshold:.4});all('[data-n]').forEach(e=>io.observe(e))}
+const O=[
+[["Dark samurai","Dark 2D anime, sharp black lineart, heavy ink shadows covering half the face, muted indigo, charcoal and ash grey with one deep crimson accent, drifting ash, cold rim light. No 3D."],["1990s cel","Hand-painted 1990s cel anime, slightly uneven ink lines, two-tone shading, muted teal and warm orange, soft film grain, painted gouache backgrounds. No 3D."],["Soft romance","Soft romantic 2D anime, delicate coloured lineart, large detailed eyes, pastel pink, cream and pale blue, warm backlight, floating petals. No 3D."]],
+[["Extreme close-up","Extreme close-up, only the eyes fill the frame, then a slow push-in."],["Low angle","Low angle looking up at the character, then a slow tilt up."],["Reflection","The character is seen reflected in a blade, then the blade turns."]],
+[["Moonlight","Cold blue moonlight from the left, deep black shadows."],["Lanterns","Warm orange lanterns behind, faces half in shadow."],["Storm","Dark sky, white lightning for one beat at a time."]],
+[["Fear","0-2s: he smiles. 2-4s: his hand can't let go of the door. 4-5s: the smile fades."],["Anger","0-2s: she listens in silence. 2-4s: the cup in her hand cracks. 4-5s: she looks up."],["Determination","0-2s: he looks at the gate. 2-4s: he ties his sleeve back. 4-5s: he steps forward."]]];
+/* Names only: the locked choices are in the paid packages. */
+const LK=[["Clean modern action", "Gothic horror", "Quiet countryside", "Neon cyberpunk", "Rough ink fight", "School comedy", "Fantasy adventure", "Sci-fi mecha", "Dream or memory scene"], ["High angle", "Worm’s eye", "Bird’s eye", "Dutch tilt", "Over the shoulder", "Point of view", "Through something", "Silhouette"], ["Sunset", "Fire", "Overcast", "Single source"], ["Grief", "Love", "Guilt"]];
+let S=[0,0,0,0];try{const v=JSON.parse(localStorage.getItem('aa-try'));if(v&&v.length===4)S=v.map((n,i)=>O[i][n]?n:0)}catch(e){}
+O.forEach((g,i)=>{$('s'+i).innerHTML=`<optgroup label="Free sample">${g.map((x,j)=>`<option value="${j}">${x[0]}</option>`).join('')}</optgroup><optgroup label="When you buy">${LK[i].map(n=>`<option disabled>${n} (locked)</option>`).join('')}</optgroup>`;$('s'+i).value=S[i]});
+const make=()=>{const p=O.map((g,i)=>g[$('s'+i).value][1]);$('o').textContent=`SHOT: ${p[1]}\n\nCHARACTERS: your hero. Attach the character sheet.\n\nACTION: ${p[3]}\n\nLIGHTING: ${p[2]}\n\nSOUND: wind, one slow breath, then silence. No music.\n\nSTYLE: ${p[0]}`;try{localStorage.setItem('aa-try',JSON.stringify(O.map((g,i)=>+$('s'+i).value)))}catch(e){}};
+$('f').addEventListener('input',make);$('f').addEventListener('submit',e=>e.preventDefault());make();
+$('cp').addEventListener('click',async()=>{let t='Copied';try{await navigator.clipboard.writeText($('o').textContent)}catch(e){const r=document.createRange();r.selectNodeContents($('o'));getSelection().removeAllRanges();getSelection().addRange(r);t='Selected. Press copy on your keyboard'}$('cp').textContent=t;setTimeout(()=>$('cp').textContent='Copy prompt',2200)});
+let CU='u';const cur=c=>{CU=c;all('[data-u]').forEach(e=>e.textContent=e.dataset[c]);all('[data-c]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===c))};
+$('usd').dataset.c='u';$('php').dataset.c='p';document.addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b)cur(b.dataset.c)});cur('u');
+const P={
+templates:{c:2,t:'Templates',u:'$9',p:'₱399',l:'Every prompt template from the course, ready to copy. Choose this if you already know how to make AI video and want to work faster.',d:'You get access to the online templates pack.',h:'A sample from the pack',x:'SHOT: [shot size and angle], then [camera movement].\nSETTING: [place, time of day, weather, one detail that moves].\nCHARACTERS: [who is in frame and where they stand].\nACTION: 0-2s: [one action]. 2-4s: [one action]. 4-6s: [one action].\nLIGHTING: [light source, colour, contrast].\nSOUND: [2 or 3 sounds, and where it goes silent].\nDIALOGUE: [Name, tone]: "[one short line]"\nSTYLE: [paste your style block]'},
+course:{c:3,t:'Full course',u:'$19',p:'₱899',n:['Launch price for the first 50 buyers. After that it is $29.','Launch price for the first 50 buyers. After that it is ₱1,499.'],l:'The complete path from a one-sentence idea to a finished episode with sound, subtitles and a cliffhanger. Choose this if you are starting from zero.',d:'You get access to the learning area.',h:'A sample from lesson 8',x:'Every episode ends on an unanswered threat: a reveal, a blade in mid-swing or someone in danger. Cut before the answer.\n\nEnd your last prompt with this line:\n\nHold one beat on the shock, then smash cut to black with a single heavy drum hit.'}};
+const pack=k=>{const v=P[k];let g='';K.forEach(r=>{if(r.length<2)g+=`</dl><h2>${r[0]}</h2><dl>`;else if(r[v.c])g+=`<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`});g=(g+'</dl>').replace(/^<\/dl>/,'').replace(/<h2>[^<]*<\/h2><dl><\/dl>/g,'');
+$('pkg').innerHTML=`<a class="back" href="#price">Back to all packages</a><div class="pg"><div><h1>${v.t}</h1><p class="lead">${v.l}</p>${g}${v.c>2?`<h2>The 14 lessons</h2><ol class="ls">${M.map(m=>`<li>${m[0]}</li>`).join('')}</ol>`:''}${v.x?`<h2>${v.h}</h2><pre>${v.x}</pre>`:''}</div>
+<aside class="box"><b style="font-size:20px">${v.t}</b><div class="amt" data-u="${v.u}" data-p="${v.p}"></div><div class="cur" role="group" aria-label="Currency"><button type="button" data-c="u">US dollars</button><button type="button" data-c="p">Pesos</button></div>${v.n?`<small data-u="${v.n[0]}" data-p="${v.n[1]}"></small>`:''}<a class="btn" href="#pay-${k}">Pay now</a><b>How it works</b><ol><li>Scan the QR code and pay.</li><li>Send your receipt.</li><li>I check your payment and email you your access.</li></ol><small>Video and music tools are not included.</small></aside></div>`;cur(CU)};
+const payPage=(k,m)=>{const v=P[k];m=m||(CU==='p'?'instapay':'paypal');const o=PAY[m],amt=o.c==='p'?v.p:v.u;cur(o.c);
+$('pkg').innerHTML=`<a class="back" href="#package-${k}">Back to ${v.t}</a><h1 class="ph">Pay for ${k==='course'?'the full course':'the templates'}</h1>
+<div class="ms" role="group" aria-label="Payment method">${Object.entries(PAY).map(([i,x])=>`<button type="button" data-m="${i}" aria-pressed="${i===m}"><b>${x.n}</b><span>${x.w}</span></button>`).join('')}</div>
+<div class="pay"><div class="qr"><b>Pay ${amt} with ${o.n}</b><img src="${o.img}" width="320" height="320" alt="${o.n} QR code">${o.who?`<p>${o.who}</p>`:''}${o.link?`<a class="btn" href="${o.link}" target="_blank" rel="noopener">Open ${o.n}</a>`:''}</div>
+<ol class="st"><li><h2>Pay ${amt}</h2><p>${o.how}</p></li>
+${RECEIPT_URL?`<li><h2>Send your receipt</h2><p>Add your email and a screenshot of your payment. Your order goes straight to me.</p><p style="margin-top:16px"><a class="btn" href="${RECEIPT_URL}?pack=${k}&pay=${m}" target="_blank" rel="noopener">Send my receipt</a></p></li>`:`<li><h2>Email your receipt</h2><p>Fill this in, press the button, then attach a screenshot of your payment.</p>
+<form id="rf" novalidate><label for="rn">Your name<input id="rn" autocomplete="name"></label><label for="re">Email for your access<input id="re" type="email" autocomplete="email"></label>
+<div class="rb"><button class="btn" type="submit">Email my receipt</button><button class="btn line" type="button" id="rc">Copy the message</button></div><p id="rs" role="status"></p></form>
+<p class="to">Email app not opening? Copy the message and send it to <b>${MAIL}</b>.</p></li>`}
+<li><h2>Get your access</h2><p>I check every payment myself. When yours arrives, I email your module to you.</p></li></ol></div>`;
+const tabs=()=>$('pkg').querySelectorAll('[data-m]').forEach(b=>b.addEventListener('click',()=>{payPage(k,b.dataset.m);$('pkg').querySelector(`[data-m="${b.dataset.m}"]`).focus()}));tabs();if(RECEIPT_URL)return;
+const val=i=>$(i).value.trim();for(const i of['rn','re']){$(i).value=buyer[i]||'';$(i).addEventListener('input',e=>{buyer[i]=e.target.value;$('rs').textContent=''})}
+const msg=()=>`Hi! I paid for Make Your Own AI Anime.\n\nPackage: ${v.t}\nAmount: ${amt}\nPaid with: ${o.n}\nName: ${val('rn')}\nSend my access to: ${val('re')}\n\nMy payment screenshot is attached.`;
+const ok=()=>{const b=!val('rn')?['rn','Please add your name.']:!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val('re'))?['re','Please add a valid email address.']:0;if(b){$('rs').textContent=b[1];$(b[0]).focus()}return !b};
+$('rf').addEventListener('submit',e=>{e.preventDefault();if(!ok())return;const a=document.createElement('a');a.href=`mailto:${MAIL}?subject=${encodeURIComponent('AI Anime payment: '+v.t)}&body=${encodeURIComponent(msg())}`;a.click();$('rs').textContent='Your email app should open now. Attach your payment screenshot before you send it.'});
+$('rc').addEventListener('click',async()=>{if(!ok())return;try{await navigator.clipboard.writeText(msg());$('rs').textContent=`Copied. Paste it into an email to ${MAIL} and attach your screenshot.`}catch(e){$('rs').textContent=msg()}});
+};
+const buyer={};
+const route=()=>{const h=location.hash.slice(1),z=h.match(/^(package|pay)-(.+)$/),on=z&&P[z[2]];$('home').hidden=!!on;$('pkg').hidden=!on;if(on){z[1]==='pay'?payPage(z[2]):pack(z[2]);scrollTo({top:0,behavior:'instant'});$('pkg').focus({preventScroll:true})}else if(h&&$(h))$(h).scrollIntoView({behavior:'instant'})};
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;e.preventDefault();if(location.hash===a.hash)route();else location.hash=a.hash});
+addEventListener('hashchange',route);route();
+}
+</script>
+<script src="hero.js"></script>
+</body>
+</html>
