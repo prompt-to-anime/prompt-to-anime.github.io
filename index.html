@@ -265,7 +265,7 @@ footer{background:var(--ind);color:#fff;border-top:2px solid #6a6fb8;padding:28p
 .qr{background:var(--red);color:#fff;padding:26px;display:grid;gap:16px;justify-items:center;text-align:center;font-size:17px}.qr>b{font:400 24px/1.25 "Dela Gothic One",sans-serif}.qr img{width:100%;max-width:320px;height:auto;aspect-ratio:1;background:#fff}.qr .btn{background:var(--yel);color:#1d2056;width:100%}.qr .btn:hover{background:#ffeb85}
 .st{margin:0;padding:0;list-style:none;counter-reset:n;display:grid;gap:32px}.st>li{counter-increment:n;display:grid;grid-template-columns:48px minmax(0,1fr)}.st>li>*{grid-column:2}.st>li::before{content:counter(n);grid-row:1;font:400 30px/1.1 "Dela Gothic One",sans-serif;color:var(--redtext)}.st h2{font-size:25px;margin-bottom:8px}
 #rf{display:grid;gap:14px;margin:18px 0 12px;max-width:520px}#rf label{display:grid;gap:6px;font-weight:700}#rf input{font:500 17px/1.3 "Zen Kaku Gothic New",sans-serif;min-height:50px;padding:8px 12px;border:2px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);width:100%}
-.rb{display:flex;flex-wrap:wrap;gap:10px}.rb .line{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}.rb .line:hover{background:light-dark(#eceef8,#272b6b)}#rs{min-height:1.6em;font-weight:700;color:var(--redtext);white-space:pre-line}.to{overflow-wrap:anywhere}
+.rb{display:flex;flex-wrap:wrap;gap:10px}.rb .line{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}.rb .line:hover{background:light-dark(#eceef8,#272b6b)}.hp{position:absolute!important;left:-9999px}#rf label small{font-weight:500;font-size:15px;color:var(--soft)}#rf .btn:disabled{opacity:.55;cursor:default}#rs{min-height:1.6em;font-weight:700;color:var(--redtext);white-space:pre-line}.to{overflow-wrap:anywhere}
 @media(max-width:860px){.pay{grid-template-columns:minmax(0,1fr)}.qr{justify-self:stretch}.st>li{grid-template-columns:40px minmax(0,1fr)}}@media(max-width:600px){.ms{grid-template-columns:minmax(0,1fr)}.ms button{padding:10px 14px}}
 #pkg{padding-top:clamp(20px,3vw,36px)}
 #pkg .back{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-underline-offset:4px}
@@ -289,8 +289,8 @@ footer{background:var(--ind);color:#fff;border-top:2px solid #6a6fb8;padding:28p
 {
 /* YOUR PAYMENT DETAILS, the same ones as on your Pip site */
 const MAIL="pipportfolios@gmail.com";
-/* The web app link from Google Apps Script. If it is empty, buyers email their receipt themselves. */
-const RECEIPT_URL="https://script.google.com/macros/s/AKfycbzjshIdSX2ZndxA5xSpi9N1GJKva1tgQGP3n_81XJEClC5s6KgMxdKLAWhczJIFuaWLZA/exec";
+/* Receives receipts and sends the emails */
+const API="https://script.google.com/macros/s/AKfycbzjshIdSX2ZndxA5xSpi9N1GJKva1tgQGP3n_81XJEClC5s6KgMxdKLAWhczJIFuaWLZA/exec";
 const PAY={
 instapay:{n:"InstaPay",w:"Philippines, pay in pesos",c:"p",img:"pay-instapay.png",who:"The account name should show as PB Jin.",how:"Scan the code with your bank or e-wallet app and enter the amount. If you are on your phone, take a screenshot of the code and upload it in the app's QR scanner."},
 paypal:{n:"PayPal",w:"Other countries, pay in US dollars",c:"u",img:"pay-paypal.png",who:"",link:"https://www.paypal.com/qrcodes/p2pqrc/6FXUUNBD5QVWY",how:"Scan the code with your phone, or press Open PayPal. Enter the amount in US dollars."},
@@ -334,19 +334,26 @@ $('pkg').innerHTML=`<a class="back" href="#package-${k}">Back to ${v.t}</a><h1 c
 <div class="ms" role="group" aria-label="Payment method">${Object.entries(PAY).map(([i,x])=>`<button type="button" data-m="${i}" aria-pressed="${i===m}"><b>${x.n}</b><span>${x.w}</span></button>`).join('')}</div>
 <div class="pay"><div class="qr"><b>Pay ${amt} with ${o.n}</b><img src="${o.img}" width="320" height="320" alt="${o.n} QR code">${o.who?`<p>${o.who}</p>`:''}${o.link?`<a class="btn" href="${o.link}" target="_blank" rel="noopener">Open ${o.n}</a>`:''}</div>
 <ol class="st"><li><h2>Pay ${amt}</h2><p>${o.how}</p></li>
-${RECEIPT_URL?`<li><h2>Send your receipt</h2><p>Add your email and a screenshot of your payment. Your order goes straight to me.</p><p style="margin-top:16px"><a class="btn" href="${RECEIPT_URL}?pack=${k}&pay=${m}" target="_blank" rel="noopener">Send my receipt</a></p></li>`:`<li><h2>Email your receipt</h2><p>Fill this in, press the button, then attach a screenshot of your payment.</p>
-<form id="rf" novalidate><label for="rn">Your name<input id="rn" autocomplete="name"></label><label for="re">Email for your access<input id="re" type="email" autocomplete="email"></label>
-<div class="rb"><button class="btn" type="submit">Email my receipt</button><button class="btn line" type="button" id="rc">Copy the message</button></div><p id="rs" role="status"></p></form>
-<p class="to">Email app not opening? Copy the message and send it to <b>${MAIL}</b>.</p></li>`}
+<li><h2>Send your receipt</h2><p>Add a screenshot of your payment. I will email your order number straight away.</p>
+<form id="rf" novalidate><label for="rn">Your name<input id="rn" autocomplete="name" maxlength="80"></label><label for="re">Email for your module<input id="re" type="email" autocomplete="email" maxlength="120"></label>
+<label for="rp">Payment screenshot<small>A picture or PDF, up to 5 MB</small><input id="rp" type="file" accept="image/png,image/jpeg,image/webp,image/heic,application/pdf"></label><label class="hp" aria-hidden="true">Website<input id="rw" tabindex="-1" autocomplete="off"></label>
+<div class="rb"><button class="btn" type="submit" id="rb">Send my receipt</button></div><p id="rs" role="status"></p></form>
+<p class="to">Problem sending it? Email your screenshot to <b>${MAIL}</b>.</p></li>
 <li><h2>Get your access</h2><p>I check every payment myself. When yours arrives, I email your module to you.</p></li></ol></div>`;
-const tabs=()=>$('pkg').querySelectorAll('[data-m]').forEach(b=>b.addEventListener('click',()=>{payPage(k,b.dataset.m);$('pkg').querySelector(`[data-m="${b.dataset.m}"]`).focus()}));tabs();if(RECEIPT_URL)return;
+const tabs=()=>$('pkg').querySelectorAll('[data-m]').forEach(b=>b.addEventListener('click',()=>{payPage(k,b.dataset.m);$('pkg').querySelector(`[data-m="${b.dataset.m}"]`).focus()}));tabs();
 const val=i=>$(i).value.trim();for(const i of['rn','re']){$(i).value=buyer[i]||'';$(i).addEventListener('input',e=>{buyer[i]=e.target.value;$('rs').textContent=''})}
-const msg=()=>`Hi! I paid for Make Your Own AI Anime.\n\nPackage: ${v.t}\nAmount: ${amt}\nPaid with: ${o.n}\nName: ${val('rn')}\nSend my access to: ${val('re')}\n\nMy payment screenshot is attached.`;
-const ok=()=>{const b=!val('rn')?['rn','Please add your name.']:!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val('re'))?['re','Please add a valid email address.']:0;if(b){$('rs').textContent=b[1];$(b[0]).focus()}return !b};
-$('rf').addEventListener('submit',e=>{e.preventDefault();if(!ok())return;const a=document.createElement('a');a.href=`mailto:${MAIL}?subject=${encodeURIComponent('AI Anime payment: '+v.t)}&body=${encodeURIComponent(msg())}`;a.click();$('rs').textContent='Your email app should open now. Attach your payment screenshot before you send it.'});
-$('rc').addEventListener('click',async()=>{if(!ok())return;try{await navigator.clipboard.writeText(msg());$('rs').textContent=`Copied. Paste it into an email to ${MAIL} and attach your screenshot.`}catch(e){$('rs').textContent=msg()}});
-};
-const buyer={};
+const say=(t,f)=>{$('rs').textContent=t;if(f)$(f).focus()};
+$('rf').addEventListener('submit',async e=>{e.preventDefault();const f=$('rp').files[0],to=val('re');
+if(!val('rn'))return say('Please add your name.','rn');if(!/^[^\s@<>",;]+@[^\s@<>",;]+\.[^\s@<>",;]{2,}$/.test(to))return say('Please add a valid email address.','re');
+if(!f)return say('Please add your payment screenshot.','rp');if(f.size>5242880)return say('That file is too big. Please choose one under 5 MB.','rp');
+const b=$('rb');b.disabled=true;say('Sending your receipt. This can take a few seconds.');
+try{const data=await new Promise((y,n)=>{const r=new FileReader();r.onload=()=>y(r.result.split(',')[1]);r.onerror=()=>n(Error('I could not read that file. Please choose it again.'));r.readAsDataURL(f)});
+const key=[k,m,to,f.name,f.size].join('|');if(sentKey!==key){sentKey=key;sentId=Date.now().toString(36)+Math.random().toString(36).slice(2)}
+let d;try{d=await(await fetch(API,{method:'POST',credentials:'omit',body:JSON.stringify({action:'order',name:val('rn'),email:to,pack:k,pay:m,website:$('rw').value,request:sentId,file:{type:f.type||(/\.heic$/i.test(f.name)?'image/heic':''),data}})})).json()}catch(x){throw Error('It did not send. Check your internet and press the button again.')}
+if(!d.ok)throw Error(d.error);
+const box=$('rf').closest('li');box.innerHTML='<h2>Receipt sent</h2><p>Your order number is <b></b>. I sent a confirmation to <b></b>.</p><p style="margin-top:12px">When I confirm your payment, your module goes to the same address. If you don\'t see my email, check your spam folder.</p>';const q=box.querySelectorAll('b');q[0].textContent=d.id;q[1].textContent=to;box.querySelector('h2').tabIndex=-1;box.querySelector('h2').focus()}
+catch(x){b.disabled=false;say(x.message)}})};
+const buyer={};let sentKey,sentId;
 const route=()=>{const h=location.hash.slice(1),z=h.match(/^(package|pay)-(.+)$/),on=z&&P[z[2]];$('home').hidden=!!on;$('pkg').hidden=!on;if(on){z[1]==='pay'?payPage(z[2]):pack(z[2]);scrollTo({top:0,behavior:'instant'});$('pkg').focus({preventScroll:true})}else if(h&&$(h))$(h).scrollIntoView({behavior:'instant'})};
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;e.preventDefault();if(location.hash===a.hash)route();else location.hash=a.hash});
 addEventListener('hashchange',route);route();
